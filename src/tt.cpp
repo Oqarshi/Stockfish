@@ -133,7 +133,7 @@ void TTWriter::write(
         assert(curr_generation <= GENERATION_MASK);  // TT::new_search() plays nice
 
         if (keyDiff)
-          cluster->keys = keys ^ (keyDiff << shift);
+            cluster->keys = keys ^ (keyDiff << shift);
         entry.depth8    = u8(d - DEPTH_NONE);
         entry.genBound8 = u8(curr_generation | b << BOUND_SHIFT | u8(pv) << PV_SHIFT);
         entry.value16   = i16(v);
