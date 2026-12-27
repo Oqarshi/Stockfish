@@ -484,7 +484,8 @@ ExtMove* MovePicker::generate_and_score() {
     const auto* ch5      = Type == QUIETS ? continuationHistory[5] : nullptr;
     const auto* lph =
       Type == QUIETS && ply < LOW_PLY_HISTORY_SIZE ? &(*lowPlyHistory)[ply] : nullptr;
-      [[maybe_unused]] const float lphScale = 8.0f / float(1 + ply);  // exact for i16 lph, divisor <= 5
+    // Precompute once per node to reduce division overhead through faster multiplication.
+    [[maybe_unused]] const float lphScale = 8.0f / float(1 + ply);
 
     ExtMove* it = cur;
     for (const Move move : ml)
